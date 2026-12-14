@@ -13,81 +13,9 @@
     section { max-width: 800px; margin: 0 auto; padding: 30px 20px; }
     h2 { color: #38bdf8; margin-bottom: 16px; border-bottom: 2px solid #1e293b; padding-bottom: 6px; }
 
-    /* Ochiladigan "Men haqimda" */
+    /* Ochiladigan bo'limlar */
     details { background: #111c33; border: 1px solid #1e293b; border-radius: 12px; }
     summary { cursor: pointer; list-style: none; padding: 16px 20px; font-size: 1.5rem; font-weight: bold; color: #38bdf8; display: flex; justify-content: space-between; align-items: center; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "▼"; font-size: 1rem; transition: transform 0.3s; }
-    details[open] summary::after { transform: rotate(180deg); }
-    details[open] summary { border-bottom: 2px solid #1e293b; }
-    summary:hover { background: #16233f; border-radius: 12px; }
-
-    .about { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; padding: 24px 20px; animation: fade 0.4s ease; }
-    @keyframes fade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-    .photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #38bdf8; flex-shrink: 0; background: #1e293b; margin: 0 auto; }
-    .info { flex: 1; min-width: 240px; }
-    .info ul { list-style: none; }
-    .info li { background: #1e293b; padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; }
-    .info li b { color: #38bdf8; display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
-
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skills span { background: #1e293b; padding: 8px 14px; border-radius: 20px; }
-    .card { background: #1e293b; padding: 16px; border-radius: 10px; margin-bottom: 12px; }
-    a { color: #38bdf8; }
-    footer { text-align: center; padding: 30px; color: #64748b; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>Ochilov Bobosher Elmurodovich</h1>
-  </header>
-
-  <section>
-    <details>
-      <summary>Men haqimda</summary>
-      <div class="about">
-        <img class="photo" src="foto.jpg" alt="Ochilov Bobosher Elmurodovich">
-        <div class="info">
-          <ul>
-            <li><b>Tug'ilgan joyi</b>Samarqand viloyati, Paxtachi tumani</li>
-            <li><b>Tug'ilgan sana</b>2006-yil 19-fevral</li>
-            <li><b>Ta'lim</b>Toshkent axborot texnologiyalari universiteti, Kiberxavfsizlik fakulteti</li>
-            <li><b>Ish</b>MAXWAY fast food tarmog'ida menejer (vaqtincha)</li>
-            <li><b>Ishxona manzili</b>
-              <a href="https://www.google.com/maps/search/?api=1&query=Buyuk+Ipak+Yuli+Road+4+100077+Tashkent+Uzbekistan" target="_blank" rel="noopener">📍 Metro bekati, Buyuk Ipak Yuli Road 4, 100077, Toshkent, O'zbekiston</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <section>
-    <h2>Ko'nikmalar</h2>
-    <div class="skills">
-      <span>Kiberxavfsizlik</span>
-      <span>HTML / CSS</span>
-      <span>Matematika</span>
-      <span>Excel</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Loyihalar</h2>
-    <div class="card">
-      <strong>Birinchi loyiham</strong>
-      <p>Bu yerga loyiha tavsifini yozasiz.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Aloqa</h2>
-    <p>Email: <a href="mailto:sizning@pochtangiz.com">sizning@pochtangiz.com</a></p>
-    <p>Telegram: <a href="https://t.me/username">@username</a></p>
-  </section>
-
-  <footer>© 2026 Ochilov Bobosher Elmurodovich</footer>
-
-</body>
-</html>
+    details[open] > summary::after {
