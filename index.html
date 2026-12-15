@@ -23,15 +23,6 @@
 
     /* ===== BOSH QISM (hero) ===== */
     .hero { max-width: 800px; margin: 56px auto 28px; padding: 0 20px; }
-    .hero-title {
-      text-align: center; font-size: 1.9rem; margin-bottom: 26px; letter-spacing: 1px;
-      background: linear-gradient(90deg, #fcd34d, #ffffff, #7dd3fc, #fcd34d);
-      background-size: 300% 100%;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-      animation: textflow 6s linear infinite, rise 0.8s ease both;
-    }
     .btn {
       position: relative; overflow: hidden;
       display: flex; align-items: center; height: 64px; margin-bottom: 14px;
@@ -45,8 +36,8 @@
       animation: rise 0.7s ease forwards;
       transition: transform 0.25s, background 0.25s;
     }
-    .btn:nth-of-type(1) { animation-delay: 0.25s; }
-    .btn:nth-of-type(2) { animation-delay: 0.45s; }
+    .btn:nth-of-type(1) { animation-delay: 0.3s; }
+    .btn:nth-of-type(2) { animation-delay: 0.5s; }
     .btn:hover { transform: scale(1.025); background: rgba(255, 255, 255, 0.26); }
     .btn::after {
       content: ""; position: absolute; top: 0; left: -60%; width: 28%; height: 100%;
@@ -54,8 +45,8 @@
       transform: skewX(-20deg);
       animation: sweep 3.8s ease-in-out infinite;
     }
-    .btn:nth-of-type(1)::after { animation-delay: 1.2s; }
-    .btn:nth-of-type(2)::after { animation-delay: 2.2s; }
+    .btn:nth-of-type(1)::after { animation-delay: 1.5s; }
+    .btn:nth-of-type(2)::after { animation-delay: 2.0s; }
     .btn .ic {
       flex: 0 0 44px; height: 44px; margin-left: 10px; border-radius: 50%;
       background: #fff; color: #0f172a; display: grid; place-items: center;
@@ -64,15 +55,21 @@
     .btn .label { flex: 1; text-align: center; padding-right: 54px; }
     .btn .label small { display: block; font-weight: normal; font-size: 0.75rem; letter-spacing: 0; opacity: 0.85; }
 
+    /* Ism-familiya: tugmalar bilan bir xil animatsiya */
+    .btn.name { height: 76px; cursor: default; animation-delay: 0.05s; }
+    .btn.name:hover { transform: none; background: rgba(255, 255, 255, 0.16); }
+    .btn.name::after { animation-delay: 1.0s; }
+    .btn.name .label { padding-right: 0; font-size: 1.8rem; letter-spacing: 2px; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+    @media (max-width: 420px) { .btn.name .label { font-size: 1.4rem; letter-spacing: 1px; } }
+
     @keyframes rise { to { opacity: 1; translate: 0 0; } }
     @keyframes sweep { 0% { left: -60%; } 40%, 100% { left: 130%; } }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
       70%, 100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); }
     }
-    @keyframes textflow { to { background-position: -300% 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .btn, .hero-title, .btn::after, .btn .ic { animation: none; }
+      .btn, .btn::after, .btn .ic, .answer, .answer .txt, .item[open]::after { animation: none; }
       .btn { opacity: 1; translate: none; }
     }
 
@@ -101,11 +98,25 @@
     .info { flex: 1; min-width: 240px; }
     .projects { padding: 20px; animation: fade 0.4s ease; }
 
-    .item { background: rgba(255, 255, 255, 0.07); border: none; border-radius: 10px; margin-bottom: 10px; }
-    .item > summary { font-size: 1rem; padding: 12px 14px; }
+    .item { position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.07); border: none; border-radius: 10px; margin-bottom: 10px; transition: background 0.35s, box-shadow 0.35s; }
+    .item > summary { font-size: 1rem; padding: 12px 14px; transition: color 0.3s; }
     .item > summary:hover { background: rgba(255, 255, 255, 0.12); border-radius: 10px; }
-    .item[open] > summary { border-bottom: none; }
-    .answer { padding: 0 14px 14px; animation: fade 0.3s ease; }
+    .item[open] { background: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 1px rgba(252, 211, 77, 0.55), 0 0 22px rgba(252, 211, 77, 0.25); }
+    .item[open] > summary { border-bottom: none; color: #fcd34d; }
+
+    /* Ochilish animatsiyasi: tekis kengayish + matn paydo bo'lishi + yaltiroq chiziq */
+    .answer { display: grid; grid-template-rows: 1fr; animation: grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .answer .in { overflow: hidden; min-height: 0; }
+    .answer .txt { padding: 0 14px 14px; animation: reveal 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both; }
+    .item[open]::after {
+      content: ""; position: absolute; top: 0; left: -60%; width: 30%; height: 100%; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-20deg);
+      animation: swipe 0.9s ease-out;
+    }
+    @keyframes grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes swipe { from { left: -60%; } to { left: 130%; } }
 
     a { color: #7dd3fc; }
     footer { text-align: center; padding: 30px 20px 40px; color: #e2e8f0; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
@@ -115,21 +126,20 @@
 
   <!-- BOSH QISM -->
   <div class="hero">
-    <h1 class="hero-title">Men bilan bog'laning</h1>
+    <h1 class="btn name"><span class="label">Ochilov Bobosher</span></h1>
 
-    <!-- DIQQAT: USERNAME so'zini o'zingizning username'ingiz bilan almashtiring -->
-    <a class="btn" href="https://t.me/USERNAME" target="_blank" rel="noopener">
+    <a class="btn" href="https://t.me/temuriiiy" target="_blank" rel="noopener">
       <span class="ic">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </span>
-      <span class="label">TELEGRAM<small>Xabar yozish</small></span>
+      <span class="label">TELEGRAM<small>@temuriiiy</small></span>
     </a>
 
-    <a class="btn" href="https://instagram.com/USERNAME" target="_blank" rel="noopener">
+    <a class="btn" href="https://www.instagram.com/och1lov_978_/" target="_blank" rel="noopener">
       <span class="ic">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       </span>
-      <span class="label">INSTAGRAM<small>Profilim</small></span>
+      <span class="label">INSTAGRAM<small>och1lov_978_</small></span>
     </a>
   </div>
 
@@ -142,29 +152,29 @@
 
           <details class="item">
             <summary>Tug'ilgan joyim</summary>
-            <div class="answer">Samarqand viloyati, Paxtachi tumani</div>
+            <div class="answer"><div class="in"><div class="txt">Samarqand viloyati, Paxtachi tumani</div></div></div>
           </details>
 
           <details class="item">
             <summary>Tug'ilgan sanam</summary>
-            <div class="answer">2006-yil 19-fevral</div>
+            <div class="answer"><div class="in"><div class="txt">2006-yil 19-fevral</div></div></div>
           </details>
 
           <details class="item">
             <summary>Ta'limim</summary>
-            <div class="answer">Toshkent axborot texnologiyalari universiteti, Kiberxavfsizlik fakulteti</div>
+            <div class="answer"><div class="in"><div class="txt">Toshkent axborot texnologiyalari universiteti, Kiberxavfsizlik fakulteti</div></div></div>
           </details>
 
           <details class="item">
             <summary>Ishim</summary>
-            <div class="answer">MAXWAY fast food tarmog'ida menejer (vaqtincha)</div>
+            <div class="answer"><div class="in"><div class="txt">MAXWAY fast food tarmog'ida menejer (vaqtincha)</div></div></div>
           </details>
 
           <details class="item">
             <summary>Ishxonam manzili</summary>
-            <div class="answer">
+            <div class="answer"><div class="in"><div class="txt">
               <a href="https://www.google.com/maps/search/?api=1&query=Buyuk+Ipak+Yuli+Road+4+100077+Tashkent+Uzbekistan" target="_blank" rel="noopener">&#128205; Metro bekati, Buyuk Ipak Yuli Road 4, 100077, Toshkent, O'zbekiston</a>
-            </div>
+            </div></div></div>
           </details>
 
         </div>
@@ -179,7 +189,7 @@
 
         <details class="item">
           <summary>Birinchi loyiha</summary>
-          <div class="answer">Tez orada: birinchi loyiham shu yerda joylashtiriladi.</div>
+          <div class="answer"><div class="in"><div class="txt">Tez orada: birinchi loyiham shu yerda joylashtiriladi.</div></div></div>
         </details>
 
       </div>
@@ -189,20 +199,45 @@
   <footer>&copy; 2026 Ochilov Bobosher Elmurodovich</footer>
 
   <script>
-    // Har bir guruhda bittasi ochilganda qolganlari yopiladi
-    document.querySelectorAll('.group').forEach(function (group) {
-      var items = Array.prototype.filter.call(group.children, function (el) {
-        return el.classList.contains('item');
-      });
-      items.forEach(function (d) {
-        d.querySelector('summary').addEventListener('click', function (e) {
-          e.preventDefault();
-          var willOpen = !d.open;
-          items.forEach(function (o) { o.open = false; });
-          d.open = willOpen;
+    (function () {
+      // Kompyuter (sichqoncha) bo'lsa: ustiga borganda ochiladi. Telefon: bosganda ochiladi.
+      var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+      var lastType = 'mouse';
+      document.addEventListener('pointerdown', function (e) { lastType = e.pointerType; }, true);
+
+      document.querySelectorAll('.group').forEach(function (group) {
+        var items = Array.prototype.filter.call(group.children, function (el) {
+          return el.classList.contains('item');
+        });
+
+        function openOnly(d) {
+          items.forEach(function (o) { if (o !== d) o.open = false; });
+          d.open = true;
+        }
+
+        items.forEach(function (d) {
+          var timer;
+
+          d.querySelector('summary').addEventListener('click', function (e) {
+            e.preventDefault();
+            var byMouse = canHover && lastType === 'mouse' && e.detail > 0;
+            if (byMouse) { openOnly(d); return; }       // kompyuter: ochiq qoladi
+            var willOpen = !d.open;                      // telefon/klaviatura: ochadi-yopadi
+            items.forEach(function (o) { o.open = false; });
+            d.open = willOpen;
+          });
+
+          d.addEventListener('pointerenter', function (e) {
+            if (!canHover || e.pointerType !== 'mouse') return;
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              if (d.matches(':hover')) openOnly(d);
+            }, 120);
+          });
+          d.addEventListener('pointerleave', function () { clearTimeout(timer); });
         });
       });
-    });
+    })();
   </script>
 
 </body>
